@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows.Forms;
 using Evently.Core.Helpers;
 using Evently.Core.Services;
+using Evently.Helpers;
 
 namespace Evently.Forms
 {
@@ -12,6 +13,7 @@ namespace Evently.Forms
         public AttendeesForm()
         {
             InitializeComponent();
+            CollapsibleSidebar.Attach(contentPanel, rightColumnPanel);
             attendeesDataGridView.AutoGenerateColumns = false;
             LoadEvents();
         }

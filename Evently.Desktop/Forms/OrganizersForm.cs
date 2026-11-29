@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 using Evently.Core.Services;
+using Evently.Helpers;
 
 namespace Evently.Forms
 {
@@ -12,6 +13,7 @@ namespace Evently.Forms
         public OrganizersForm()
         {
             InitializeComponent();
+            CollapsibleSidebar.Attach(contentPanel, rightColumnPanel);
             Load += OrganizersForm_Load;
             organizersDataGridView.CellDoubleClick += OrganizersDataGridView_CellDoubleClick;
         }
