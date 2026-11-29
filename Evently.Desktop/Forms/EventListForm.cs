@@ -1,5 +1,6 @@
 using System.Data;
 using Evently.Core.Services;
+using Evently.Helpers;
 
 namespace Evently.Forms
 {
@@ -10,6 +11,7 @@ namespace Evently.Forms
         public EventListForm()
         {
             InitializeComponent();
+            CollapsibleSidebar.Attach(contentPanel, rightColumnPanel);
             LoadEvents();
             LoadOrganizersDropdown();
         }

@@ -8,6 +8,7 @@ namespace Evently.Forms
         public UserListForm()
         {
             InitializeComponent();
+            CollapsibleSidebar.Attach(contentPanel, rightColumnPanel);
             LoadUsers();
         }
 

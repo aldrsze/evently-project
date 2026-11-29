@@ -2,6 +2,7 @@ using System;
 using System.Data;
 using System.Windows.Forms;
 using Evently.Core.Services;
+using Evently.Helpers;
 
 namespace Evently.Forms
 {
@@ -10,6 +11,7 @@ namespace Evently.Forms
         public ReviewsForm()
         {
             InitializeComponent();
+            CollapsibleSidebar.Attach(contentPanel, rightColumnPanel);
             reviewsDataGridView.AutoGenerateColumns = false;
             LoadEvents();
         }

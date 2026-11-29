@@ -161,7 +161,7 @@ namespace Evently.Forms
             this.organizersDataGridView.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(43, 87, 154);
             this.organizersDataGridView.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(240, 244, 248);
             this.organizersDataGridView.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 87, 154);
-            this.organizersDataGridView.ColumnHeadersHeight = 36;
+            this.organizersDataGridView.ColumnHeadersHeight = 46;
             this.organizersDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.organizersDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.organizerIdColumn,

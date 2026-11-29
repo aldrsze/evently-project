@@ -153,7 +153,7 @@ namespace Evently.Forms
             this.eventsDataGridView.ColumnHeadersDefaultCellStyle.ForeColor = System.Drawing.Color.FromArgb(43, 87, 154);
             this.eventsDataGridView.ColumnHeadersDefaultCellStyle.SelectionBackColor = System.Drawing.Color.FromArgb(240, 244, 248);
             this.eventsDataGridView.ColumnHeadersDefaultCellStyle.SelectionForeColor = System.Drawing.Color.FromArgb(43, 87, 154);
-            this.eventsDataGridView.ColumnHeadersHeight = 36;
+            this.eventsDataGridView.ColumnHeadersHeight = 46;
             this.eventsDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.eventsDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.eventIdColumn,
@@ -398,27 +398,23 @@ namespace Evently.Forms
             this.descriptionTextBox.Size = new System.Drawing.Size(336, 27);
             this.descriptionTextBox.TabIndex = 9;
             // managerNameLabel
-            this.managerNameLabel.AutoSize = false;
+            this.managerNameLabel.AutoSize = true;
             this.managerNameLabel.Location = new System.Drawing.Point(12, 137);
             this.managerNameLabel.Name = "managerNameLabel";
-            this.managerNameLabel.Size = new System.Drawing.Size(78, 23);
             this.managerNameLabel.TabIndex = 10;
             this.managerNameLabel.Text = "Manager:";
-            this.managerNameLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // managerNameTextBox
-            this.managerNameTextBox.Location = new System.Drawing.Point(94, 134);
+            this.managerNameTextBox.Location = new System.Drawing.Point(100, 134);
             this.managerNameTextBox.MaxLength = 100;
             this.managerNameTextBox.Name = "managerNameTextBox";
             this.managerNameTextBox.Size = new System.Drawing.Size(130, 27);
             this.managerNameTextBox.TabIndex = 11;
             // managerEmailLabel
-            this.managerEmailLabel.AutoSize = false;
+            this.managerEmailLabel.AutoSize = true;
             this.managerEmailLabel.Location = new System.Drawing.Point(240, 137);
             this.managerEmailLabel.Name = "managerEmailLabel";
-            this.managerEmailLabel.Size = new System.Drawing.Size(78, 23);
             this.managerEmailLabel.TabIndex = 12;
             this.managerEmailLabel.Text = "Email:";
-            this.managerEmailLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // managerEmailComboBox
             this.managerEmailComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             this.managerEmailComboBox.Location = new System.Drawing.Point(318, 134);
@@ -429,26 +425,22 @@ namespace Evently.Forms
             this.managerEmailComboBox.SelectedIndexChanged += new System.EventHandler(this.ManagerEmailComboBox_SelectedIndexChanged);
             this.managerEmailComboBox.TextChanged += new System.EventHandler(this.ManagerEmailComboBox_TextChanged);
             // managerPhoneLabel
-            this.managerPhoneLabel.AutoSize = false;
+            this.managerPhoneLabel.AutoSize = true;
             this.managerPhoneLabel.Location = new System.Drawing.Point(12, 173);
             this.managerPhoneLabel.Name = "managerPhoneLabel";
-            this.managerPhoneLabel.Size = new System.Drawing.Size(78, 23);
             this.managerPhoneLabel.TabIndex = 14;
             this.managerPhoneLabel.Text = "Phone:";
-            this.managerPhoneLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // managerPhoneTextBox
-            this.managerPhoneTextBox.Location = new System.Drawing.Point(94, 170);
+            this.managerPhoneTextBox.Location = new System.Drawing.Point(100, 170);
             this.managerPhoneTextBox.Name = "managerPhoneTextBox";
             this.managerPhoneTextBox.Size = new System.Drawing.Size(130, 27);
             this.managerPhoneTextBox.TabIndex = 15;
             // managerOrganizationLabel
-            this.managerOrganizationLabel.AutoSize = false;
-            this.managerOrganizationLabel.Location = new System.Drawing.Point(226, 173);
+            this.managerOrganizationLabel.AutoSize = true;
+            this.managerOrganizationLabel.Location = new System.Drawing.Point(240, 173);
             this.managerOrganizationLabel.Name = "managerOrganizationLabel";
-            this.managerOrganizationLabel.Size = new System.Drawing.Size(90, 23);
             this.managerOrganizationLabel.TabIndex = 16;
-            this.managerOrganizationLabel.Text = "Organization:";
-            this.managerOrganizationLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.managerOrganizationLabel.Text = "Org:";
             // managerOrganizationTextBox
             this.managerOrganizationTextBox.Location = new System.Drawing.Point(318, 170);
             this.managerOrganizationTextBox.MaxLength = 100;
