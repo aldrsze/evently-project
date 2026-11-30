@@ -1,8 +1,0 @@
-# Copy this file to db.config in the repo root and fill in your own MySQL settings.
-Server=localhost
-Database=evently_db
-User=root
-Password=alcantararoot456
-SmtpEmail=yourgmail@gmail.com
-SmtpPassword=your16charapppassword
-WebBaseUrl=http://localhost:5000
