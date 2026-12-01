@@ -9,6 +9,7 @@ namespace Evently.Forms
         public LoginForm()
         {
             InitializeComponent();
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
             if (DatabaseConnection.TestConnection())
             {

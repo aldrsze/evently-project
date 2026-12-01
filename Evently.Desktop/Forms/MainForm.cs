@@ -11,6 +11,7 @@ namespace Evently.Forms
         public MainForm()
         {
             InitializeComponent();
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             currentUserLabel.Text = $"Signed in as:\n{Session.CurrentUsername} ({Session.CurrentRole})";
             FormClosing += MainForm_FormClosing;
             ShowForm(new DashboardForm(), "Live Dashboard", "Live headcount, entry progress, and attendee satisfaction metrics.");
