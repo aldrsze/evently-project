@@ -1,0 +1,881 @@
+/* QR TICKETS */
+
+.ticket-card {
+  --ticket-pad: clamp(18px, 4vw, 28px);
+  position: relative;
+  margin-top: var(--space-4);
+  padding: calc(var(--ticket-pad) + 4px) var(--ticket-pad) var(--ticket-pad);
+  box-shadow: var(--shadow-2);
+}
+
+/* The one gradient on the site: a strip along the top edge of the ticket. */
+.ticket-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(
+    90deg,
+    var(--primary-deep),
+    var(--primary) 70%,
+    var(--secondary)
+  );
+}
+
+.ticket-heading {
+  text-align: center;
+}
+
+.ticket-heading h2 {
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+/* White square with generous quiet zone. Nothing here may scale, filter or skew the code. */
+.qr-frame {
+  display: grid;
+  place-items: center;
+  width: min(300px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto var(--space-3);
+  padding: clamp(14px, 4vw, 20px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+/* !important is deliberate: QR libraries write inline width and height on the canvas or image. */
+.qr-frame img,
+.qr-frame canvas {
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.ticket-id {
+  margin: 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.ticket-id code {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.03em;
+}
+
+/* Perforation with punched notches at both card edges. */
+.ticket-info {
+  position: relative;
+  display: grid;
+  margin-top: var(--space-6);
+  padding-top: var(--space-2);
+  border-top: 2px dashed var(--border-strong);
+}
+
+.ticket-info::before,
+.ticket-info::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.ticket-info::before {
+  left: calc(-1 * var(--ticket-pad) - 12px);
+}
+
+.ticket-info::after {
+  right: calc(-1 * var(--ticket-pad) - 12px);
+}
+
+.ticket-info > div {
+  display: grid;
+  grid-template-columns: minmax(88px, 120px) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--fs-base);
+}
+
+.ticket-info > div:last-child {
+  border-bottom: 0;
+}
+
+.ticket-info span {
+  color: var(--text-muted);
+}
+
+.ticket-info strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.save-instruction {
+  margin: var(--space-5) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--secondary-line);
+  border-radius: var(--radius-md);
+  background: var(--secondary-soft);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--secondary-ink);
+}
+
+.ticket-card > .button {
+  margin-top: var(--space-4);
+}
+
+.preview-link {
+  margin-top: var(--space-3);
+}
+
+/* QR SCANNER */
+
+.scan-page {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.scan-guidance {
+  max-width: 46ch;
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.scan-count {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px var(--space-4);
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
+}
+
+.scan-count span {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.scan-count strong {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 750;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--primary);
+}
+
+.scan-count small {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.scan-shell {
+  position: relative;
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  background: var(--scan-bg);
+  box-shadow: var(--shadow-2);
+}
+
+/* Corner brackets. They sit on the outer frame, ignore pointer events and never touch the video. */
+.scan-shell::before {
+  --c: var(--scan-bracket);
+  --len: 22px;
+  --w: 3px;
+  content: "";
+  position: absolute;
+  inset: 22px;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--len) var(--w) no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / var(--w) var(--len) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--len) var(--w)
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--w) var(--len)
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--len) var(--w)
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--w) var(--len)
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--len) var(--w)
+      no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--w) var(--len)
+      no-repeat;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+}
+
+/* Camera is running: the video element exists inside the reader. The brackets stay hidden
+   before that, because the library's own controls sit in the same corners. */
+.scan-shell:has(#qr-reader video)::before {
+  --c: var(--scan-bracket-live);
+  opacity: 1;
+}
+
+.scan-shell #qr-reader {
+  width: 100%;
+  min-height: 260px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--scan-view);
+  color: var(--scan-text);
+  /* The reader library writes an inline border on this element. */
+  border: 0 !important;
+}
+
+.scan-shell #qr-reader video {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+/* Library-generated controls (html5-qrcode). Harmless if the markup is absent. */
+.scan-shell #qr-reader button {
+  min-height: 44px;
+  margin: var(--space-1);
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--scan-text);
+  font-weight: 600;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.scan-shell #qr-reader button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.scan-shell #qr-reader #html5-qrcode-button-camera-permission,
+.scan-shell #qr-reader #html5-qrcode-button-camera-start {
+  border-color: transparent;
+  background: var(--primary);
+  color: #fff;
+}
+
+.scan-shell #qr-reader #html5-qrcode-button-camera-permission:hover,
+.scan-shell #qr-reader #html5-qrcode-button-camera-start:hover {
+  background: var(--primary-hover);
+}
+
+.scan-shell #qr-reader select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-sm);
+  background: var(--scan-bg);
+  color: var(--scan-text);
+}
+
+.scan-shell #qr-reader a {
+  color: #aebcf5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.scan-shell #qr-reader__dashboard_section_csr button {
+  min-height: 44px;
+}
+
+.scan-page .button {
+  margin-bottom: var(--space-3);
+}
+
+/* Scan result. Neutral = ready to scan. The state class changes the badge, the colour and the wording weight. */
+.scan-result {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) 58px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+
+.scan-result::before {
+  content: "i";
+  content: "i" / "";
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.scan-result strong {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+
+.scan-result span {
+  font-size: 0.875rem;
+}
+
+.scan-result.success {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+  border-left-color: var(--success);
+  color: var(--success-ink);
+  animation: result-in 0.22s var(--ease);
+}
+
+.scan-result.success::before {
+  content: "\2713";
+  content: "\2713" / "";
+  background: var(--success);
+}
+
+.scan-result.warning {
+  background: var(--warning-soft);
+  border-color: var(--warning-line);
+  border-left-color: var(--warning);
+  color: var(--warning-ink);
+  animation: result-in 0.22s var(--ease);
+}
+
+.scan-result.warning::before {
+  content: "!";
+  content: "!" / "";
+  background: var(--warning);
+}
+
+.scan-result.danger {
+  background: var(--error-soft);
+  border-color: var(--error-line);
+  border-left-color: var(--error);
+  color: var(--error-ink);
+  animation: result-in 0.22s var(--ease);
+}
+
+.scan-result.danger::before {
+  content: "\00D7";
+  content: "\00D7" / "";
+  background: var(--error);
+  font-size: 1.25rem;
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+}
+
+/* STATUS AND FEEDBACK COMPONENTS */
+
+/* One pattern for every status panel: tinted fill, coloured edge, round badge on the left. */
+.info-panel,
+.error-panel,
+.success-panel,
+.warning-panel {
+  position: relative;
+  margin: var(--space-4) 0;
+  padding: var(--space-4) var(--space-5) var(--space-4) 58px;
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+
+.info-panel::before,
+.error-panel::before,
+.success-panel::before,
+.warning-panel::before {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.info-panel p,
+.error-panel p,
+.success-panel p,
+.warning-panel p {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+}
+
+.info-panel :is(h2, h3, h4, strong):first-child,
+.error-panel :is(h2, h3, h4, strong):first-child,
+.success-panel :is(h2, h3, h4, strong):first-child,
+.warning-panel :is(h2, h3, h4, strong):first-child {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: inherit;
+}
+
+.info-panel {
+  background: var(--primary-soft);
+  border-color: var(--primary-line);
+  border-left-color: var(--primary);
+  color: var(--primary-deep);
+}
+
+.info-panel::before {
+  content: "i";
+  content: "i" / "";
+  background: var(--primary);
+}
+
+.success-panel {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+  border-left-color: var(--success);
+  color: var(--success-ink);
+}
+
+.success-panel::before {
+  content: "\2713";
+  content: "\2713" / "";
+  background: var(--success);
+}
+
+.warning-panel {
+  background: var(--warning-soft);
+  border-color: var(--warning-line);
+  border-left-color: var(--warning);
+  color: var(--warning-ink);
+}
+
+.warning-panel::before {
+  content: "!";
+  content: "!" / "";
+  background: var(--warning);
+}
+
+.error-panel {
+  background: var(--error-soft);
+  border-color: var(--error-line);
+  border-left-color: var(--error);
+  color: var(--error-ink);
+}
+
+.error-panel::before {
+  content: "\00D7";
+  content: "\00D7" / "";
+  background: var(--error);
+  font-size: 1.25rem;
+}
+
+.empty-state {
+  padding: var(--space-10) var(--space-6);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state :is(h2, h3, strong) {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+
+.empty-state .button {
+  margin-top: var(--space-4);
+}
+
+/* Rating */
+.rating-field {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+
+.rating-field legend {
+  margin-bottom: var(--space-3);
+  padding: 0;
+}
+
+.rating-options {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.rating-options label {
+  position: relative;
+  margin: 0;
+}
+
+.rating-options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rating-options span {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  padding: var(--space-1);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+@media (hover: hover) {
+  .rating-options label:hover input:not(:checked) + span {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+}
+
+/* Selected is a full inverted fill, so it stays obvious without colour. */
+.rating-options input:checked + span {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.rating-options input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100% - 2 * var(--gutter), var(--page-max));
+  min-height: 60px;
+  margin: 0 auto;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.site-footer a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* Large desktop: 1441px and up. A little more room, same structure. */
+@media (min-width: 1441px) {
+  :root {
+    --page-max: 1040px;
+  }
+
+  main.page-wrap {
+    padding-top: var(--space-12);
+  }
+}
+
+/* Phones and small tablets: 600px and below. */
+@media (max-width: 600px) {
+  /* The header stops being sticky here: a two-row sticky bar would cost ~90px of a small screen. */
+  .site-header {
+    position: relative;
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+    padding: var(--space-2) var(--gutter);
+  }
+
+  .wordmark {
+    font-size: 1.125rem;
+  }
+
+  :where(.mark) {
+    width: 29px;
+    height: 29px;
+  }
+
+  /* Wraps instead of scrolling, so the user menu can open without being clipped. */
+  .site-header nav {
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-inline: calc(-1 * var(--space-3));
+    width: calc(100% + 2 * var(--space-3));
+  }
+
+  .site-header nav a {
+    padding: 10px var(--space-3);
+  }
+
+  .site-header nav a::after {
+    bottom: 5px;
+  }
+
+  .user-menu {
+    margin-left: auto;
+  }
+
+  main.page-wrap {
+    padding: var(--space-6) 0 var(--space-12);
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+
+  /* !important: pages can carry their own heading alignment rules, and these must win on phones. */
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: var(--space-1);
+    text-align: left !important;
+  }
+
+  .section-heading > * {
+    align-self: flex-start !important;
+    text-align: left !important;
+  }
+
+  .section-heading > .filter-tabs {
+    align-self: stretch !important;
+    margin-top: var(--space-2);
+  }
+
+  .event-card,
+  .ticket-card {
+    padding-inline: var(--space-4);
+  }
+
+  .event-card h2 {
+    font-size: var(--fs-lg);
+  }
+
+  .event-meta {
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ticket-info > div {
+    grid-template-columns: 88px 1fr;
+  }
+
+  .scan-shell #qr-reader {
+    min-height: 240px;
+  }
+}
+
+/* Small tablet and up: 761px and up. */
+@media (min-width: 761px) {
+  main.page-wrap {
+    padding-top: var(--space-12);
+  }
+
+  .scan-shell #qr-reader {
+    min-height: 350px;
+  }
+}
+
+/* Very small phones: below 400px the meta grid stacks into one column. */
+@media (max-width: 399px) {
+  .event-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .event-meta div:nth-child(3) dd,
+  .event-meta .event-meta-wide dd {
+    font-size: var(--fs-base);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small phones: 375px and below. */
+@media (max-width: 375px) {
+  .rating-options {
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 6px;
+  }
+
+  .rating-options span {
+    font-size: var(--fs-xs);
+    overflow-wrap: normal;
+  }
+
+  .scan-count strong {
+    font-size: 2rem;
+  }
+
+  .scan-result,
+  .info-panel,
+  .error-panel,
+  .success-panel,
+  .warning-panel {
+    padding-left: 52px;
+  }
+
+  .scan-result::before,
+  .info-panel::before,
+  .error-panel::before,
+  .success-panel::before,
+  .warning-panel::before {
+    left: var(--space-3);
+  }
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Controls that sit on a dark or filled surface need a visible gap between the ring and the fill. */
+.button:focus-visible,
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline-offset: 2px;
+}
+
+.scan-shell :focus-visible {
+  outline-color: #fff;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -80px;
+  z-index: 100;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+  box-shadow: var(--shadow-3);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Optional utility for text that should only be read by assistive tech. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Windows high contrast: keep control and card edges visible. */
+@media (forced-colors: active) {
+  .button,
+  .event-card,
+  .form-card,
+  .ticket-card,
+  .scan-result,
+  .info-panel,
+  .error-panel,
+  .success-panel,
+  .warning-panel {
+    border: 1px solid CanvasText;
+  }
+
+  .rating-options input:checked + span {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .event-card:hover {
+    transform: none;
+  }
+}
