@@ -54,9 +54,9 @@ namespace Evently.Forms
             this.titleLabel.BackColor = System.Drawing.Color.Transparent;
             this.titleLabel.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.titleLabel.ForeColor = System.Drawing.Color.White;
-            this.titleLabel.Location = new System.Drawing.Point(0, 8);
+            this.titleLabel.Location = new System.Drawing.Point(0, 4);
             this.titleLabel.Name = "titleLabel";
-            this.titleLabel.Size = new System.Drawing.Size(1280, 28);
+            this.titleLabel.Size = new System.Drawing.Size(1280, 34);
             this.titleLabel.TabIndex = 0;
             this.titleLabel.Text = "Evently";
             this.titleLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -66,7 +66,7 @@ namespace Evently.Forms
             this.heroSublineLabel.BackColor = System.Drawing.Color.Transparent;
             this.heroSublineLabel.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.heroSublineLabel.ForeColor = System.Drawing.Color.FromArgb(218, 230, 245);
-            this.heroSublineLabel.Location = new System.Drawing.Point(0, 36);
+            this.heroSublineLabel.Location = new System.Drawing.Point(0, 38);
             this.heroSublineLabel.Name = "heroSublineLabel";
             this.heroSublineLabel.Size = new System.Drawing.Size(1280, 20);
             this.heroSublineLabel.TabIndex = 2;
@@ -126,57 +126,82 @@ namespace Evently.Forms
             this.menuPanel.TabIndex = 0;
             this.menuPanel.WrapContents = false;
             // eventsButton
+            // eventsButton
+            this.eventsButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_events, new System.Drawing.Size(18, 18));
+            this.eventsButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.eventsButton.Location = new System.Drawing.Point(3, 52);
             this.eventsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.eventsButton.Name = "eventsButton";
+            this.eventsButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.eventsButton.Size = new System.Drawing.Size(200, 40);
             this.eventsButton.TabIndex = 1;
-            this.eventsButton.Text = "&Events";
+            this.eventsButton.Text = "  Events";
+            this.eventsButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.eventsButton.UseVisualStyleBackColor = true;
             this.eventsButton.Click += new System.EventHandler(this.EventsButton_Click);
             // attendeesButton
+            this.attendeesButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_attendees, new System.Drawing.Size(18, 18));
+            this.attendeesButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.attendeesButton.Location = new System.Drawing.Point(3, 100);
             this.attendeesButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.attendeesButton.Name = "attendeesButton";
+            this.attendeesButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.attendeesButton.Size = new System.Drawing.Size(200, 40);
             this.attendeesButton.TabIndex = 2;
-            this.attendeesButton.Text = "At&tendees";
+            this.attendeesButton.Text = "  Attendees";
+            this.attendeesButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.attendeesButton.UseVisualStyleBackColor = true;
             this.attendeesButton.Click += new System.EventHandler(this.AttendeesButton_Click);
             // managersButton
+            this.managersButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_managers, new System.Drawing.Size(18, 18));
+            this.managersButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.managersButton.Location = new System.Drawing.Point(3, 148);
             this.managersButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.managersButton.Name = "managersButton";
+            this.managersButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.managersButton.Size = new System.Drawing.Size(200, 40);
             this.managersButton.TabIndex = 3;
-            this.managersButton.Text = "Ma&nagers";
+            this.managersButton.Text = "  Managers";
+            this.managersButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.managersButton.UseVisualStyleBackColor = true;
             this.managersButton.Click += new System.EventHandler(this.ManagersButton_Click);
             // reviewsButton
+            this.reviewsButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_reviews, new System.Drawing.Size(18, 18));
+            this.reviewsButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.reviewsButton.Location = new System.Drawing.Point(3, 196);
             this.reviewsButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.reviewsButton.Name = "reviewsButton";
+            this.reviewsButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.reviewsButton.Size = new System.Drawing.Size(200, 40);
             this.reviewsButton.TabIndex = 4;
-            this.reviewsButton.Text = "&Reviews";
+            this.reviewsButton.Text = "  Reviews";
+            this.reviewsButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.reviewsButton.UseVisualStyleBackColor = true;
             this.reviewsButton.Click += new System.EventHandler(this.ReviewsButton_Click);
             // dashboardButton
+            this.dashboardButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_dashboard, new System.Drawing.Size(18, 18));
+            this.dashboardButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.dashboardButton.Location = new System.Drawing.Point(3, 4);
             this.dashboardButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.dashboardButton.Name = "dashboardButton";
+            this.dashboardButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.dashboardButton.Size = new System.Drawing.Size(200, 40);
             this.dashboardButton.TabIndex = 0;
-            this.dashboardButton.Text = "&Live Dashboard";
+            this.dashboardButton.Text = "  Live Dashboard";
+            this.dashboardButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.dashboardButton.UseVisualStyleBackColor = true;
             this.dashboardButton.Click += new System.EventHandler(this.DashboardButton_Click);
             // usersButton
+            this.usersButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_users, new System.Drawing.Size(18, 18));
+            this.usersButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.usersButton.Location = new System.Drawing.Point(3, 244);
             this.usersButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.usersButton.Name = "usersButton";
+            this.usersButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.usersButton.Size = new System.Drawing.Size(200, 40);
             this.usersButton.TabIndex = 5;
-            this.usersButton.Text = "&Manage Users";
+            this.usersButton.Text = "  Manage Users";
+            this.usersButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.usersButton.UseVisualStyleBackColor = true;
             this.usersButton.Click += new System.EventHandler(this.UsersButton_Click);
             // currentUserLabel
@@ -191,12 +216,16 @@ namespace Evently.Forms
             this.currentUserLabel.TabIndex = 7;
             this.currentUserLabel.Text = "Signed in as:";
             // logoutButton
+            this.logoutButton.Image = new System.Drawing.Bitmap(global::Evently.Properties.Resources.icon_logout, new System.Drawing.Size(18, 18));
+            this.logoutButton.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.logoutButton.Location = new System.Drawing.Point(3, 363);
             this.logoutButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.logoutButton.Name = "logoutButton";
+            this.logoutButton.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.logoutButton.Size = new System.Drawing.Size(200, 40);
             this.logoutButton.TabIndex = 8;
-            this.logoutButton.Text = "L&ogout";
+            this.logoutButton.Text = "  Logout";
+            this.logoutButton.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.logoutButton.UseVisualStyleBackColor = true;
             this.logoutButton.Click += new System.EventHandler(this.LogoutButton_Click);
             // sidebarHeaderLabel

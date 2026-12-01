@@ -40,7 +40,7 @@
     @if (Model.UpcomingEvents.Count == 0)
     {
         <div class="form-card" style="text-align: center; padding: 3rem 1.5rem; margin-top: 1.5rem;">
-            <p class="lead" style="color: var(--muted); margin: 0;">No events match the selected filter.</p>
+            <p class="lead" style="color: var(--muted); margin: 0 auto;">No events match the selected filter.</p>
             <div style="margin-top: 1rem;">
                 <a asp-page="/Index" asp-route-filter="upcoming" class="button secondary">View upcoming events</a>
             </div>

@@ -1,0 +1,250 @@
+/* RESET AND BASE */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)), url('/images/bg.jpg') center / cover no-repeat;
+  filter: blur(2px);
+  transform: scale(1.05);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video,
+canvas {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--text);
+}
+
+/* 2. DESIGN TOKENS */
+
+:root {
+  color-scheme: light;
+
+  /* Typeface stacks use system fonts, so there is nothing to download.
+     To use a web font, add it to the front of --font-sans / --font-display. */
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "Cascadia Code", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Brand */
+  --primary: #2a4bb8;
+  --primary-hover: #1f3a96;
+  --primary-press: #182e78;
+  --primary-deep: #1b2f78;
+  --primary-soft: #e8edfb;
+  --primary-line: #c4d0f2;
+  --secondary: #e0a030;
+  --secondary-soft: #fbf3e2;
+  --secondary-line: #ebd3a0;
+  --secondary-ink: #6b4506;
+
+  /* Neutrals */
+  --bg: #f5f5f2;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #eeeee9;
+  --text: #151a2c;
+  --text-secondary: #3b4358;
+  --text-muted: #5f6780;
+  --border: #dcdde3;
+  --border-strong: #b9bdc9;
+  --field-border: #858da3;
+
+  /* Status */
+  --success: #17803d;
+  --success-soft: #eaf6ee;
+  --success-line: #9ad3ae;
+  --success-ink: #0f4f27;
+  --warning: #b45309;
+  --warning-soft: #fdf3e3;
+  --warning-line: #ebc37f;
+  --warning-ink: #6b3305;
+  --error: #c0262d;
+  --error-soft: #fcedee;
+  --error-line: #eda7ab;
+  --error-ink: #7a1519;
+  --error-text: #b3202a;
+
+  /* Focus */
+  --focus: #2f5bea;
+
+  /* Scanner (dark surface) */
+  --scan-bg: #0e1424;
+  --scan-view: #080c18;
+  --scan-text: #e6e9f2;
+  --scan-bracket: rgba(255, 255, 255, 0.38);
+  --scan-bracket-live: #f2b544;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius: small for controls, medium for panels, large for cards */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(21, 26, 44, 0.06);
+  --shadow-2:
+    0 1px 2px rgba(21, 26, 44, 0.05), 0 8px 20px -6px rgba(21, 26, 44, 0.12);
+  --shadow-3:
+    0 2px 4px rgba(21, 26, 44, 0.06), 0 18px 36px -10px rgba(21, 26, 44, 0.2);
+
+  /* Type scale */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-h3: 1.25rem;
+  --fs-h2: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+  --fs-h1: clamp(2rem, 1.35rem + 2.8vw, 3.25rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  /* Layout */
+  --page-max: 960px;
+  --gutter: clamp(16px, 4vw, 24px);
+  --header-h: 64px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 0.16s;
+
+  /* Legacy names from the old stylesheet. Page-level styles and inline styles in your markup
+     may still use them, and an undefined variable silently drops the whole declaration
+     (for example a blue button background), so keep these until the markup is cleaned up. */
+  --blue: var(--primary);
+  --deep: var(--primary-deep);
+  --slate: var(--text-secondary);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --green: var(--success);
+  --amber: var(--warning);
+  --red: var(--error);
+}
+
+/* 3. TYPOGRAPHY */
+
+:where(h1, h2, h3, h4) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(h1) {
+  font-size: var(--fs-h1);
+}
+:where(h2) {
+  font-size: var(--fs-h2);
+}
+:where(h3) {
+  font-size: var(--fs-h3);
+}
+
+:where(p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.lead {
+  max-width: 38em;
+  margin: 0 0 var(--space-3);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.intro-note,
+.form-note {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.optional {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+code {
+  font-family: var(--font-mono);
+}
+

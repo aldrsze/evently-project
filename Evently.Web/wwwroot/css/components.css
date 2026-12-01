@@ -1,0 +1,494 @@
+/* EVENT COMPONENTS */
+
+/* Auto-fill grid: 1 column on phones, 2 or 3 as the container allows. */
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5);
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.event-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sample-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.capacity {
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.event-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.event-card p {
+  margin: 0 0 var(--space-5);
+  font-size: var(--fs-base);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.event-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--border);
+}
+
+.event-meta div {
+  min-width: 0;
+}
+
+/* Layout: date | venue on the first row, organizer across the full width underneath.
+   The third item spans both columns. An odd last item does too, so a 5-item list still ends cleanly.
+   .event-meta-wide is there if you ever want to force it on a specific item. */
+.event-meta div:nth-child(3),
+.event-meta div:last-child:nth-child(odd),
+.event-meta .event-meta-wide {
+  grid-column: 1 / -1;
+}
+
+.event-meta dt {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.event-meta dd {
+  margin: 2px 0 0;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Organizer stays on one line. The font scales with the card width so the name and email fit;
+   the ellipsis is only a last resort. Below 400px the grid is one column and the text may wrap. */
+.event-card {
+  container-type: inline-size;
+}
+
+.event-meta div:nth-child(3) dd,
+.event-meta .event-meta-wide dd {
+  font-size: 0.875rem;
+  font-size: clamp(0.75rem, 3.3cqi, 0.9375rem);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pushes the action to the bottom so buttons line up across a row of cards. */
+.event-card .button {
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (hover: hover) {
+  .event-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-line);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+/* One entrance moment on page load. Backwards fill so hover transforms still work afterwards. */
+.intro,
+.event-list > .event-card {
+  animation: rise 0.45s var(--ease) backwards;
+}
+
+.event-list > .event-card:nth-child(2) {
+  animation-delay: 60ms;
+}
+.event-list > .event-card:nth-child(3) {
+  animation-delay: 120ms;
+}
+.event-list > .event-card:nth-child(4) {
+  animation-delay: 180ms;
+}
+.event-list > .event-card:nth-child(n + 5) {
+  animation-delay: 240ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Filter tabs. The active selector is stronger than a plain `.filter-tabs a` rule, so a page-level
+   style that sets a white background cannot leave the active tab as white text on white. */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.filter-tabs a:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-tabs
+  a:is(
+    .active,
+    .is-active,
+    .selected,
+    .current,
+    [aria-current],
+    [aria-selected="true"]
+  ) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+/* BUTTONS */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    var(--shadow-1);
+}
+
+.button.primary:hover {
+  background: var(--primary-hover);
+}
+
+.button.primary:active {
+  background: var(--primary-press);
+}
+
+.button.secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.button.secondary:hover {
+  background: var(--surface-sunken);
+  border-color: var(--field-border);
+}
+
+.button.outline {
+  background: transparent;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.button.outline:hover {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+}
+
+.full {
+  width: 100%;
+}
+
+/* Disabled (works for native and ARIA-disabled controls) */
+.button:disabled,
+.button[aria-disabled="true"],
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Loading: optional. Only applies if script sets aria-busy="true" or .is-loading. */
+.button[aria-busy="true"],
+.button.is-loading {
+  position: relative;
+  pointer-events: none;
+}
+
+.button[aria-busy="true"]::after,
+.button.is-loading::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* FORMS AND INPUTS */
+
+.form-card {
+  margin-top: var(--space-4);
+  padding: clamp(20px, 4vw, 32px);
+}
+
+.field {
+  margin-bottom: 6px;
+}
+
+/* Fields without an error slot get the same total rhythm as fields with one. */
+.field:not(:has(> .field-error)) {
+  margin-bottom: 28px;
+}
+
+.field label,
+.rating-field legend {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.required {
+  color: var(--error-text);
+}
+
+.field-hint {
+  margin: -2px 0 var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--text-muted);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.field select {
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235f6780' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  background: var(--surface-sunken);
+  border-color: var(--border-strong);
+  color: var(--text-muted);
+}
+
+/* Invalid state. Uses the existing .field-error text, so no markup change is needed. */
+.field:has(> .field-error:not(:empty)) input,
+.field:has(> .field-error:not(:empty)) select,
+.field:has(> .field-error:not(:empty)) textarea,
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+  background: var(--error-soft);
+}
+
+/* The slot is always reserved, so showing an error does not move the next field. */
+.field-error {
+  min-height: 1.375rem;
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  font-weight: 550;
+  color: var(--error-text);
+}
+
+.field-error:not(:empty) {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.field-error:not(:empty)::before {
+  content: "!";
+  content: "!" / "";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--error-text);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.field-row .field-error {
+  flex: 1;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--space-4);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: var(--space-1) 0 var(--space-6);
+  padding: 6px 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-field input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.selected-event {
+  display: grid;
+  gap: 2px;
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--primary-line);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--primary-soft);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+.selected-event strong {
+  font-size: var(--fs-base);
+  color: var(--text);
+}
+
+.form-card .button.full {
+  margin-top: var(--space-2);
+}
+

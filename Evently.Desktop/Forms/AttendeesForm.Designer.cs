@@ -32,6 +32,7 @@ namespace Evently.Forms
             this.ageColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.emailColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.checkedInColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.checkedOutColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ticketEmailedColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.reviewEmailedColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.addAttendeeWrapperPanel = new System.Windows.Forms.Panel();
@@ -185,6 +186,7 @@ namespace Evently.Forms
             this.ageColumn,
             this.emailColumn,
             this.checkedInColumn,
+            this.checkedOutColumn,
             this.ticketEmailedColumn,
             this.reviewEmailedColumn});
             this.attendeesDataGridView.DefaultCellStyle.BackColor = System.Drawing.Color.White;
@@ -253,6 +255,12 @@ namespace Evently.Forms
             this.checkedInColumn.Name = "checkedInColumn";
             this.checkedInColumn.ReadOnly = true;
             this.checkedInColumn.FillWeight = 50F;
+            // checkedOutColumn
+            this.checkedOutColumn.DataPropertyName = "is_checked_out";
+            this.checkedOutColumn.HeaderText = "Checked Out";
+            this.checkedOutColumn.Name = "checkedOutColumn";
+            this.checkedOutColumn.ReadOnly = true;
+            this.checkedOutColumn.FillWeight = 50F;
             // ticketEmailedColumn
             this.ticketEmailedColumn.DataPropertyName = "ticket_emailed";
             this.ticketEmailedColumn.HeaderText = "Ticket Emailed";
@@ -540,6 +548,7 @@ namespace Evently.Forms
         private System.Windows.Forms.DataGridViewTextBoxColumn ageColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn emailColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn checkedInColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn checkedOutColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn ticketEmailedColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn reviewEmailedColumn;
         private System.Windows.Forms.Panel addAttendeeWrapperPanel;

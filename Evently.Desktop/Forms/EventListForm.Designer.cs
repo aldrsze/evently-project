@@ -310,12 +310,12 @@ namespace Evently.Forms
             this.addEventGroupBox.Controls.Add(this.nameTextBox);
             this.addEventGroupBox.Controls.Add(this.venueLabel);
             this.addEventGroupBox.Controls.Add(this.venueTextBox);
+            this.addEventGroupBox.Controls.Add(this.descriptionLabel);
+            this.addEventGroupBox.Controls.Add(this.descriptionTextBox);
             this.addEventGroupBox.Controls.Add(this.dateLabel);
             this.addEventGroupBox.Controls.Add(this.eventDatePicker);
             this.addEventGroupBox.Controls.Add(this.capacityLabel);
             this.addEventGroupBox.Controls.Add(this.capacityNumericUpDown);
-            this.addEventGroupBox.Controls.Add(this.descriptionLabel);
-            this.addEventGroupBox.Controls.Add(this.descriptionTextBox);
             this.addEventGroupBox.Controls.Add(this.managerNameLabel);
             this.addEventGroupBox.Controls.Add(this.managerNameTextBox);
             this.addEventGroupBox.Controls.Add(this.managerEmailLabel);
@@ -360,18 +360,18 @@ namespace Evently.Forms
             this.venueTextBox.TabIndex = 3;
             // dateLabel
             this.dateLabel.AutoSize = true;
-            this.dateLabel.Location = new System.Drawing.Point(12, 65);
+            this.dateLabel.Location = new System.Drawing.Point(12, 101);
             this.dateLabel.Name = "dateLabel";
-            this.dateLabel.TabIndex = 4;
+            this.dateLabel.TabIndex = 8;
             this.dateLabel.Text = "Date:";
             // eventDatePicker
             this.eventDatePicker.CustomFormat = "MMMM d, yyyy  h:mm tt";
             this.eventDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.eventDatePicker.Location = new System.Drawing.Point(94, 62);
+            this.eventDatePicker.Location = new System.Drawing.Point(100, 98);
             this.eventDatePicker.Name = "eventDatePicker";
             this.eventDatePicker.ShowUpDown = true;
-            this.eventDatePicker.Size = new System.Drawing.Size(168, 27);
-            this.eventDatePicker.TabIndex = 5;
+            this.eventDatePicker.Size = new System.Drawing.Size(336, 27);
+            this.eventDatePicker.TabIndex = 9;
             // capacityLabel
             this.capacityLabel.AutoSize = true;
             this.capacityLabel.Location = new System.Drawing.Point(280, 65);
@@ -388,15 +388,15 @@ namespace Evently.Forms
             this.capacityNumericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
             // descriptionLabel
             this.descriptionLabel.AutoSize = true;
-            this.descriptionLabel.Location = new System.Drawing.Point(12, 101);
+            this.descriptionLabel.Location = new System.Drawing.Point(12, 65);
             this.descriptionLabel.Name = "descriptionLabel";
-            this.descriptionLabel.TabIndex = 8;
+            this.descriptionLabel.TabIndex = 4;
             this.descriptionLabel.Text = "Description:";
             // descriptionTextBox
-            this.descriptionTextBox.Location = new System.Drawing.Point(100, 98);
+            this.descriptionTextBox.Location = new System.Drawing.Point(94, 62);
             this.descriptionTextBox.Name = "descriptionTextBox";
-            this.descriptionTextBox.Size = new System.Drawing.Size(336, 27);
-            this.descriptionTextBox.TabIndex = 9;
+            this.descriptionTextBox.Size = new System.Drawing.Size(180, 27);
+            this.descriptionTextBox.TabIndex = 5;
             // managerNameLabel
             this.managerNameLabel.AutoSize = true;
             this.managerNameLabel.Location = new System.Drawing.Point(12, 137);

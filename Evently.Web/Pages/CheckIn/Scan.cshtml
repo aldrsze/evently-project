@@ -39,8 +39,13 @@
     }
 
     <!-- camera feed -->
+    <div style="margin: 16px 0 12px;">
+        <button type="button" id="camera-toggle" class="button secondary">Turn camera on</button>
+    </div>
     <div class="scan-shell">
-        <div id="qr-reader"></div>
+        <div id="qr-reader">
+            <p style="color:#94a3b8; text-align:center; padding:40px 16px; font-size:14px;">Camera is off.</p>
+        </div>
     </div>
 
     <!-- manual fallback -->
@@ -210,27 +215,49 @@
 
         // start the camera scanner
         var html5QrCode = new Html5Qrcode("qr-reader");
+        var toggleBtn = document.getElementById("camera-toggle");
+        var cameraRunning = false;
 
         // prefer back camera on phones, any camera on desktop
         var cameraConfig = { facingMode: "environment" };
+        var scanOptions = {
+            fps: 10,
+            qrbox: function (viewfinderWidth, viewfinderHeight) {
+                var side = Math.min(viewfinderWidth, viewfinderHeight, 250);
+                return { width: side, height: side };
+            }
+        };
 
-        html5QrCode.start(
-            cameraConfig,
-            {
-                fps: 10,
-                qrbox: function (viewfinderWidth, viewfinderHeight) {
-                    // square box that fits the viewport, capped at 250px
-                    var side = Math.min(viewfinderWidth, viewfinderHeight, 250);
-                    return { width: side, height: side };
-                }
-            },
-            handleScan
-        ).catch(function (err) {
-            // camera denied or not available — show manual entry instead
-            document.querySelector("details").open = true;
-            document.getElementById("qr-reader").innerHTML =
-                '<p style="color:#94a3b8; text-align:center; padding:40px 16px; font-size:14px;">' +
-                'Camera not available.<br>Use the manual entry below.</p>';
+        function startCamera() {
+            html5QrCode.start(cameraConfig, scanOptions, handleScan).then(function () {
+                cameraRunning = true;
+                toggleBtn.textContent = "Turn camera off";
+            }).catch(function () {
+                cameraRunning = false;
+                toggleBtn.textContent = "Turn camera on";
+                document.querySelector("details").open = true;
+                document.getElementById("qr-reader").innerHTML =
+                    '<p style="color:#94a3b8; text-align:center; padding:40px 16px; font-size:14px;">' +
+                    'Camera not available.<br>Use the manual entry below.</p>';
+            });
+        }
+
+        function stopCamera() {
+            html5QrCode.stop().then(function () {
+                cameraRunning = false;
+                toggleBtn.textContent = "Turn camera on";
+                document.getElementById("qr-reader").innerHTML =
+                    '<p style="color:#94a3b8; text-align:center; padding:40px 16px; font-size:14px;">' +
+                    'Camera is off.</p>';
+            });
+        }
+
+        toggleBtn.addEventListener("click", function () {
+            if (cameraRunning) {
+                stopCamera();
+            } else {
+                startCamera();
+            }
         });
     </script>
 }
