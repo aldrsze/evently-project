@@ -83,7 +83,7 @@ namespace Evently.Forms
             if (e.CloseReason == CloseReason.UserClosing && !loggingOut)
             {
                 e.Cancel = true; // Prevents the window from closing
-                // Optional: Show a warning message
+                // Show a warning message
                 MessageBox.Show("Close this window with Log out in the sidebar.", "Use Log out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

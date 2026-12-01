@@ -15,20 +15,21 @@
             <span>Evently</span>
         </a>
         <nav aria-label="Main navigation">
-            <a asp-page="/Registration/Register">Guest registration</a>
-            <a asp-page="/Tickets/FindTicket">Find ticket</a>
             @if (User.Identity?.IsAuthenticated == true)
             {
+                <a asp-page="/Tickets/FindTicket">Find ticket</a>
                 <a asp-page="/CheckIn/Scan">Scanner</a>
                 <details class="user-menu">
                     <summary class="user-badge">@User.Identity.Name</summary>
                     <div class="user-dropdown">
-                        <a asp-page="/Auth/Logout">Sign out</a>
+                        <button type="button" onclick="document.getElementById('logout-dialog').showModal()">Sign out</button>
                     </div>
                 </details>
             }
             else
             {
+                <a asp-page="/Registration/Register">Guest registration</a>
+                <a asp-page="/Tickets/FindTicket">Find ticket</a>
                 <a asp-page="/Auth/Login">Sign in</a>
             }
         </nav>
@@ -45,5 +46,14 @@
 
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
+
+    <dialog id="logout-dialog" class="confirm-dialog" aria-labelledby="logout-dialog-title">
+        <h2 id="logout-dialog-title">Sign out?</h2>
+        <p>You will need to sign in again to access the scanner.</p>
+        <div class="confirm-dialog-actions">
+            <button type="button" class="button secondary" onclick="this.closest('dialog').close()">Cancel</button>
+            <a asp-page="/Auth/Logout" class="button primary">Sign out</a>
+        </div>
+    </dialog>
 </body>
 </html>
