@@ -58,27 +58,12 @@ namespace Evently.Forms
             this.venueTextBox.Name = "venueTextBox";
             this.venueTextBox.Size = new System.Drawing.Size(240, 23);
             this.venueTextBox.TabIndex = 3;
-            // dateLabel
-            this.dateLabel.AutoSize = true;
-            this.dateLabel.Location = new System.Drawing.Point(24, 104);
-            this.dateLabel.Name = "dateLabel";
-            this.dateLabel.Size = new System.Drawing.Size(38, 15);
-            this.dateLabel.TabIndex = 4;
-            this.dateLabel.Text = "Date:";
-            // eventDatePicker
-            this.eventDatePicker.CustomFormat = "MMMM d, yyyy  h:mm tt";
-            this.eventDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.eventDatePicker.Location = new System.Drawing.Point(140, 101);
-            this.eventDatePicker.Name = "eventDatePicker";
-            this.eventDatePicker.ShowUpDown = true;
-            this.eventDatePicker.Size = new System.Drawing.Size(240, 23);
-            this.eventDatePicker.TabIndex = 5;
             // capacityLabel
             this.capacityLabel.AutoSize = true;
             this.capacityLabel.Location = new System.Drawing.Point(24, 144);
             this.capacityLabel.Name = "capacityLabel";
             this.capacityLabel.Size = new System.Drawing.Size(64, 15);
-            this.capacityLabel.TabIndex = 6;
+            this.capacityLabel.TabIndex = 4;
             this.capacityLabel.Text = "Capacity:";
             // capacityNumericUpDown
             this.capacityNumericUpDown.Location = new System.Drawing.Point(140, 141);
@@ -86,7 +71,7 @@ namespace Evently.Forms
             this.capacityNumericUpDown.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             this.capacityNumericUpDown.Name = "capacityNumericUpDown";
             this.capacityNumericUpDown.Size = new System.Drawing.Size(80, 23);
-            this.capacityNumericUpDown.TabIndex = 7;
+            this.capacityNumericUpDown.TabIndex = 5;
             this.capacityNumericUpDown.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.capacityNumericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
             // descriptionLabel
@@ -94,7 +79,7 @@ namespace Evently.Forms
             this.descriptionLabel.Location = new System.Drawing.Point(24, 184);
             this.descriptionLabel.Name = "descriptionLabel";
             this.descriptionLabel.Size = new System.Drawing.Size(75, 15);
-            this.descriptionLabel.TabIndex = 8;
+            this.descriptionLabel.TabIndex = 6;
             this.descriptionLabel.Text = "Description:";
             // descriptionTextBox
             this.descriptionTextBox.AcceptsReturn = true;
@@ -103,10 +88,25 @@ namespace Evently.Forms
             this.descriptionTextBox.Name = "descriptionTextBox";
             this.descriptionTextBox.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.descriptionTextBox.Size = new System.Drawing.Size(240, 90);
-            this.descriptionTextBox.TabIndex = 9;
+            this.descriptionTextBox.TabIndex = 7;
+            // dateLabel
+            this.dateLabel.AutoSize = true;
+            this.dateLabel.Location = new System.Drawing.Point(24, 284);
+            this.dateLabel.Name = "dateLabel";
+            this.dateLabel.Size = new System.Drawing.Size(38, 15);
+            this.dateLabel.TabIndex = 8;
+            this.dateLabel.Text = "Date:";
+            // eventDatePicker
+            this.eventDatePicker.CustomFormat = "MMMM d, yyyy  h:mm tt";
+            this.eventDatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.eventDatePicker.Location = new System.Drawing.Point(24, 300);
+            this.eventDatePicker.Name = "eventDatePicker";
+            this.eventDatePicker.ShowUpDown = true;
+            this.eventDatePicker.Size = new System.Drawing.Size(356, 23);
+            this.eventDatePicker.TabIndex = 9;
             // deadlineLabel
             this.deadlineLabel.AutoSize = true;
-            this.deadlineLabel.Location = new System.Drawing.Point(24, 284);
+            this.deadlineLabel.Location = new System.Drawing.Point(24, 344);
             this.deadlineLabel.Name = "deadlineLabel";
             this.deadlineLabel.TabIndex = 10;
             this.deadlineLabel.Text = "Registration deadline:";
@@ -114,17 +114,17 @@ namespace Evently.Forms
             this.registrationDeadlinePicker.Checked = false;
             this.registrationDeadlinePicker.CustomFormat = "MMM d, yyyy  h:mm tt";
             this.registrationDeadlinePicker.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.registrationDeadlinePicker.Location = new System.Drawing.Point(180, 281);
+            this.registrationDeadlinePicker.Location = new System.Drawing.Point(24, 360);
             this.registrationDeadlinePicker.Name = "registrationDeadlinePicker";
             this.registrationDeadlinePicker.ShowCheckBox = true;
-            this.registrationDeadlinePicker.Size = new System.Drawing.Size(200, 23);
+            this.registrationDeadlinePicker.Size = new System.Drawing.Size(356, 23);
             this.registrationDeadlinePicker.TabIndex = 11;
             // saveButton
             this.saveButton.BackColor = System.Drawing.Color.FromArgb(43, 87, 154);
             this.saveButton.FlatAppearance.BorderSize = 0;
             this.saveButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.saveButton.ForeColor = System.Drawing.Color.White;
-            this.saveButton.Location = new System.Drawing.Point(210, 330);
+            this.saveButton.Location = new System.Drawing.Point(210, 410);
             this.saveButton.Name = "saveButton";
             this.saveButton.Size = new System.Drawing.Size(80, 30);
             this.saveButton.TabIndex = 12;
@@ -132,7 +132,7 @@ namespace Evently.Forms
             this.saveButton.UseVisualStyleBackColor = false;
             this.saveButton.Click += new System.EventHandler(this.SaveButton_Click);
             // cancelButton
-            this.cancelButton.Location = new System.Drawing.Point(300, 330);
+            this.cancelButton.Location = new System.Drawing.Point(300, 410);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.Size = new System.Drawing.Size(80, 30);
             this.cancelButton.TabIndex = 13;
@@ -145,17 +145,17 @@ namespace Evently.Forms
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.CancelButton = this.cancelButton;
-            this.ClientSize = new System.Drawing.Size(404, 378);
+            this.ClientSize = new System.Drawing.Size(404, 458);
             this.Controls.Add(this.nameLabel);
             this.Controls.Add(this.nameTextBox);
             this.Controls.Add(this.venueLabel);
             this.Controls.Add(this.venueTextBox);
-            this.Controls.Add(this.dateLabel);
-            this.Controls.Add(this.eventDatePicker);
             this.Controls.Add(this.capacityLabel);
             this.Controls.Add(this.capacityNumericUpDown);
             this.Controls.Add(this.descriptionLabel);
             this.Controls.Add(this.descriptionTextBox);
+            this.Controls.Add(this.dateLabel);
+            this.Controls.Add(this.eventDatePicker);
             this.Controls.Add(this.deadlineLabel);
             this.Controls.Add(this.registrationDeadlinePicker);
             this.Controls.Add(this.saveButton);

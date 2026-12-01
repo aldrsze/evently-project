@@ -93,10 +93,10 @@ namespace Evently.Forms
             this.birthdateLabel.Text = "Birthdate (optional):";
             // birthdatePicker
             this.birthdatePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.birthdatePicker.Location = new System.Drawing.Point(140, 181);
+            this.birthdatePicker.Location = new System.Drawing.Point(180, 181);
             this.birthdatePicker.Name = "birthdatePicker";
             this.birthdatePicker.ShowCheckBox = true;
-            this.birthdatePicker.Size = new System.Drawing.Size(316, 23);
+            this.birthdatePicker.Size = new System.Drawing.Size(276, 23);
             this.birthdatePicker.TabIndex = 9;
             // roleLabel
             this.roleLabel.AutoSize = true;
