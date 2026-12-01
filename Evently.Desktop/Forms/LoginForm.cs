@@ -11,14 +11,14 @@ namespace Evently.Forms
             InitializeComponent();
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
-            if (DatabaseConnection.TestConnection())
-            {
-                MessageBox.Show("Connected to the Evently database.", "Database", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                MessageBox.Show("NOT Connected to the Evently database.", "Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            // if (DatabaseConnection.TestConnection())
+            // {
+            //     MessageBox.Show("Connected to the Evently database.", "Database", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // }
+            // else
+            // {
+            //     MessageBox.Show("NOT Connected to the Evently database.", "Database", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            // }
 
             ShowFirstRunPanel();
         }
