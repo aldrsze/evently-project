@@ -30,6 +30,8 @@ namespace Evently.Forms
             this.topPanel = new System.Windows.Forms.Panel();
             this.eventLabel = new System.Windows.Forms.Label();
             this.eventComboBox = new System.Windows.Forms.ComboBox();
+            this.previousEventButton = new System.Windows.Forms.Button();
+            this.nextEventButton = new System.Windows.Forms.Button();
             this.lastUpdatedLabel = new System.Windows.Forms.Label();
 
             this.mainLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -136,6 +138,8 @@ namespace Evently.Forms
             this.topPanel.BackColor = System.Drawing.Color.Transparent;
             this.topPanel.Controls.Add(this.eventLabel);
             this.topPanel.Controls.Add(this.eventComboBox);
+            this.topPanel.Controls.Add(this.previousEventButton);
+            this.topPanel.Controls.Add(this.nextEventButton);
             this.topPanel.Controls.Add(this.lastUpdatedLabel);
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.Location = new System.Drawing.Point(12, 8);
@@ -163,6 +167,26 @@ namespace Evently.Forms
             this.eventComboBox.TabIndex = 1;
             this.eventComboBox.SelectedIndexChanged += new System.EventHandler(this.EventComboBox_SelectedIndexChanged);
 
+            // previousEventButton
+            this.previousEventButton.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.previousEventButton.Location = new System.Drawing.Point(512, 5);
+            this.previousEventButton.Name = "previousEventButton";
+            this.previousEventButton.Size = new System.Drawing.Size(30, 25);
+            this.previousEventButton.TabIndex = 2;
+            this.previousEventButton.Text = "\u2191";
+            this.previousEventButton.UseVisualStyleBackColor = true;
+            this.previousEventButton.Click += new System.EventHandler(this.PreviousEventButton_Click);
+
+            // nextEventButton
+            this.nextEventButton.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.nextEventButton.Location = new System.Drawing.Point(546, 5);
+            this.nextEventButton.Name = "nextEventButton";
+            this.nextEventButton.Size = new System.Drawing.Size(30, 25);
+            this.nextEventButton.TabIndex = 3;
+            this.nextEventButton.Text = "\u2193";
+            this.nextEventButton.UseVisualStyleBackColor = true;
+            this.nextEventButton.Click += new System.EventHandler(this.NextEventButton_Click);
+
             // lastUpdatedLabel
             this.lastUpdatedLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.lastUpdatedLabel.AutoSize = true;
@@ -171,7 +195,7 @@ namespace Evently.Forms
             this.lastUpdatedLabel.Location = new System.Drawing.Point(970, 10);
             this.lastUpdatedLabel.Name = "lastUpdatedLabel";
             this.lastUpdatedLabel.Size = new System.Drawing.Size(107, 15);
-            this.lastUpdatedLabel.TabIndex = 2;
+            this.lastUpdatedLabel.TabIndex = 4;
             this.lastUpdatedLabel.Text = "Last Updated: --:--";
 
             // mainLayoutPanel
@@ -858,6 +882,8 @@ namespace Evently.Forms
         private System.Windows.Forms.Panel topPanel;
         private System.Windows.Forms.Label eventLabel;
         private System.Windows.Forms.ComboBox eventComboBox;
+        private System.Windows.Forms.Button previousEventButton;
+        private System.Windows.Forms.Button nextEventButton;
         private System.Windows.Forms.Label lastUpdatedLabel;
 
         private System.Windows.Forms.TableLayoutPanel mainLayoutPanel;
