@@ -38,6 +38,22 @@ namespace Evently.Forms
             }
         }
 
+        private void PreviousEventButton_Click(object sender, EventArgs e)
+        {
+            if (eventComboBox.SelectedIndex > 0)
+            {
+                eventComboBox.SelectedIndex--;
+            }
+        }
+
+        private void NextEventButton_Click(object sender, EventArgs e)
+        {
+            if (eventComboBox.SelectedIndex < eventComboBox.Items.Count - 1)
+            {
+                eventComboBox.SelectedIndex++;
+            }
+        }
+
         private void DashboardTimer_Tick(object sender, EventArgs e)
         {
             if (eventComboBox.SelectedValue != null && int.TryParse(eventComboBox.SelectedValue.ToString(), out int eventId))
