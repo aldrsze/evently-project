@@ -49,6 +49,7 @@ public class IndexModel : PageModel
             int capacity = Convert.ToInt32(row["capacity"]);
             int remaining = EventService.GetRemainingCapacity(eventId);
             bool isRegOpen = EventService.IsRegistrationOpen(eventId);
+            bool hasManager = OrganizerService.EventHasManager(eventId);
 
             var card = new EventCard
             {
@@ -60,11 +61,13 @@ public class IndexModel : PageModel
                 Capacity = capacity,
                 RemainingCapacity = remaining,
                 IsRegistrationOpen = isRegOpen,
+                HasManager = hasManager,
                 ManagerName = managerName,
                 ManagerEmail = managerEmail,
                 IsEnded = eventDate < now,
                 IsFull = remaining <= 0 && eventDate >= now,
-                IsOpen = isRegOpen && remaining > 0 && eventDate >= now
+                // an event with no manager cannot take registrations, so it is not open
+                IsOpen = isRegOpen && hasManager && remaining > 0 && eventDate >= now
             };
 
             allEvents.Add(card);
@@ -102,6 +105,7 @@ public class IndexModel : PageModel
         public int Capacity { get; set; }
         public int RemainingCapacity { get; set; }
         public bool IsRegistrationOpen { get; set; }
+        public bool HasManager { get; set; }
         public string ManagerName { get; set; } = string.Empty;
         public string ManagerEmail { get; set; } = string.Empty;
         public bool IsEnded { get; set; }

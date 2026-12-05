@@ -41,7 +41,8 @@ namespace Evently.Forms
         // once registration closes, a walk-in cannot be added to this event
         private void UpdateAddAttendeeState(int eventId)
         {
-            bool open = EventService.IsRegistrationOpen(eventId);
+            bool hasManager = OrganizerService.EventHasManager(eventId);
+            bool open = hasManager && EventService.IsRegistrationOpen(eventId);
 
             firstNameTextBox.Enabled = open;
             lastNameTextBox.Enabled = open;
@@ -52,6 +53,10 @@ namespace Evently.Forms
             if (open)
             {
                 emailHelperLabel.Text = "Tickets with unique QR codes are sent to this address";
+            }
+            else if (!hasManager)
+            {
+                emailHelperLabel.Text = "Assign a manager before adding attendees.";
             }
             else
             {
