@@ -7,6 +7,10 @@ Event management system with two apps sharing one MySQL database:
 
 Both use the shared `Evently.Core` library.
 
+## Screenshot
+
+![Evently dashboard](screenshots/dashboard.png)
+
 ## Requirements
 
 Windows 64-bit (x64), plus:
