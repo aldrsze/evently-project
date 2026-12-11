@@ -50,6 +50,10 @@ public class RegisterModel : PageModel
                 {
                     ErrorMessage = "Registration for this event has closed.";
                 }
+                else if (!OrganizerService.EventHasManager(EventId.Value))
+                {
+                    ErrorMessage = "This event is not open for registration yet. It has no manager assigned.";
+                }
                 else if (EventService.GetRemainingCapacity(EventId.Value) <= 0)
                 {
                     ErrorMessage = "This event has reached full capacity.";

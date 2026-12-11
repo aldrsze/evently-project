@@ -117,8 +117,15 @@ namespace Evently.Forms
             ratingSubLabel.Text = $"{reviewCount} reviews ({responsePercent:P0} response)";
 
             // Card 6: Registration Status
+            bool hasManager = OrganizerService.EventHasManager(eventId);
             bool isRegOpen = EventService.IsRegistrationOpen(eventId);
-            if (isRegOpen)
+            if (!hasManager)
+            {
+                registrationValueLabel.Text = "NO MANAGER";
+                registrationValueLabel.ForeColor = Color.FromArgb(180, 95, 6);
+                registrationSubLabel.Text = "Assign a manager to open";
+            }
+            else if (isRegOpen)
             {
                 registrationValueLabel.Text = "OPEN";
                 registrationValueLabel.ForeColor = Color.FromArgb(34, 139, 34);
