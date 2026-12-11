@@ -21,6 +21,8 @@ namespace Evently.Forms
             this.topPanel = new System.Windows.Forms.Panel();
             this.eventLabel = new System.Windows.Forms.Label();
             this.eventComboBox = new System.Windows.Forms.ComboBox();
+            this.previousEventButton = new System.Windows.Forms.Button();
+            this.nextEventButton = new System.Windows.Forms.Button();
             this.gridHostPanel = new System.Windows.Forms.Panel();
             this.organizersDataGridView = new System.Windows.Forms.DataGridView();
             this.organizerIdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -118,6 +120,8 @@ namespace Evently.Forms
             this.topPanel.BackColor = System.Drawing.Color.White;
             this.topPanel.Controls.Add(this.eventLabel);
             this.topPanel.Controls.Add(this.eventComboBox);
+            this.topPanel.Controls.Add(this.previousEventButton);
+            this.topPanel.Controls.Add(this.nextEventButton);
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.Location = new System.Drawing.Point(12, 12);
             this.topPanel.Name = "topPanel";
@@ -135,9 +139,27 @@ namespace Evently.Forms
             this.eventComboBox.FormattingEnabled = true;
             this.eventComboBox.Location = new System.Drawing.Point(58, 8);
             this.eventComboBox.Name = "eventComboBox";
-            this.eventComboBox.Size = new System.Drawing.Size(1198, 23);
+            this.eventComboBox.Size = new System.Drawing.Size(670, 23);
             this.eventComboBox.TabIndex = 1;
             this.eventComboBox.SelectedIndexChanged += new System.EventHandler(this.EventComboBox_SelectedIndexChanged);
+            // previousEventButton
+            this.previousEventButton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.previousEventButton.Location = new System.Drawing.Point(732, 8);
+            this.previousEventButton.Name = "previousEventButton";
+            this.previousEventButton.Size = new System.Drawing.Size(30, 23);
+            this.previousEventButton.TabIndex = 2;
+            this.previousEventButton.Text = "\u2191";
+            this.previousEventButton.UseVisualStyleBackColor = true;
+            this.previousEventButton.Click += new System.EventHandler(this.PreviousEventButton_Click);
+            // nextEventButton
+            this.nextEventButton.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.nextEventButton.Location = new System.Drawing.Point(766, 8);
+            this.nextEventButton.Name = "nextEventButton";
+            this.nextEventButton.Size = new System.Drawing.Size(30, 23);
+            this.nextEventButton.TabIndex = 3;
+            this.nextEventButton.Text = "\u2193";
+            this.nextEventButton.UseVisualStyleBackColor = true;
+            this.nextEventButton.Click += new System.EventHandler(this.NextEventButton_Click);
             // gridHostPanel
             this.gridHostPanel.BackColor = System.Drawing.Color.White;
             this.gridHostPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -439,6 +461,8 @@ namespace Evently.Forms
         private System.Windows.Forms.Panel topPanel;
         private System.Windows.Forms.Label eventLabel;
         private System.Windows.Forms.ComboBox eventComboBox;
+        private System.Windows.Forms.Button previousEventButton;
+        private System.Windows.Forms.Button nextEventButton;
         private System.Windows.Forms.Panel gridHostPanel;
         private System.Windows.Forms.DataGridView organizersDataGridView;
         private System.Windows.Forms.DataGridViewTextBoxColumn organizerIdColumn;

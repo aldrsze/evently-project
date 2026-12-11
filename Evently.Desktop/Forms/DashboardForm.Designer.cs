@@ -30,6 +30,8 @@ namespace Evently.Forms
             this.topPanel = new System.Windows.Forms.Panel();
             this.eventLabel = new System.Windows.Forms.Label();
             this.eventComboBox = new System.Windows.Forms.ComboBox();
+            this.previousEventButton = new System.Windows.Forms.Button();
+            this.nextEventButton = new System.Windows.Forms.Button();
             this.lastUpdatedLabel = new System.Windows.Forms.Label();
 
             this.mainLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
@@ -48,19 +50,25 @@ namespace Evently.Forms
             this.insideValueLabel = new System.Windows.Forms.Label();
             this.insideSubLabel = new System.Windows.Forms.Label();
 
-            // Card 3: Checked In Turnout
+            // Card 3: Checked Out
+            this.checkedOutCardPanel = new System.Windows.Forms.Panel();
+            this.checkedOutTitleLabel = new System.Windows.Forms.Label();
+            this.checkedOutValueLabel = new System.Windows.Forms.Label();
+            this.checkedOutSubLabel = new System.Windows.Forms.Label();
+
+            // Card 4: Checked In Turnout
             this.checkedInCardPanel = new System.Windows.Forms.Panel();
             this.checkedInTitleLabel = new System.Windows.Forms.Label();
             this.checkedInValueLabel = new System.Windows.Forms.Label();
             this.checkedInSubLabel = new System.Windows.Forms.Label();
 
-            // Card 4: Average Rating
+            // Card 5: Average Rating
             this.ratingCardPanel = new System.Windows.Forms.Panel();
             this.ratingTitleLabel = new System.Windows.Forms.Label();
             this.ratingValueLabel = new System.Windows.Forms.Label();
             this.ratingSubLabel = new System.Windows.Forms.Label();
 
-            // Card 5: Registration Status
+            // Card 6: Registration Status
             this.registrationCardPanel = new System.Windows.Forms.Panel();
             this.registrationTitleLabel = new System.Windows.Forms.Label();
             this.registrationValueLabel = new System.Windows.Forms.Label();
@@ -99,6 +107,7 @@ namespace Evently.Forms
             this.kpiCardsLayoutPanel.SuspendLayout();
             this.capacityCardPanel.SuspendLayout();
             this.insideCardPanel.SuspendLayout();
+            this.checkedOutCardPanel.SuspendLayout();
             this.checkedInCardPanel.SuspendLayout();
             this.ratingCardPanel.SuspendLayout();
             this.registrationCardPanel.SuspendLayout();
@@ -129,6 +138,8 @@ namespace Evently.Forms
             this.topPanel.BackColor = System.Drawing.Color.Transparent;
             this.topPanel.Controls.Add(this.eventLabel);
             this.topPanel.Controls.Add(this.eventComboBox);
+            this.topPanel.Controls.Add(this.previousEventButton);
+            this.topPanel.Controls.Add(this.nextEventButton);
             this.topPanel.Controls.Add(this.lastUpdatedLabel);
             this.topPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.topPanel.Location = new System.Drawing.Point(12, 8);
@@ -156,6 +167,26 @@ namespace Evently.Forms
             this.eventComboBox.TabIndex = 1;
             this.eventComboBox.SelectedIndexChanged += new System.EventHandler(this.EventComboBox_SelectedIndexChanged);
 
+            // previousEventButton
+            this.previousEventButton.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.previousEventButton.Location = new System.Drawing.Point(512, 5);
+            this.previousEventButton.Name = "previousEventButton";
+            this.previousEventButton.Size = new System.Drawing.Size(30, 25);
+            this.previousEventButton.TabIndex = 2;
+            this.previousEventButton.Text = "\u2191";
+            this.previousEventButton.UseVisualStyleBackColor = true;
+            this.previousEventButton.Click += new System.EventHandler(this.PreviousEventButton_Click);
+
+            // nextEventButton
+            this.nextEventButton.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.nextEventButton.Location = new System.Drawing.Point(546, 5);
+            this.nextEventButton.Name = "nextEventButton";
+            this.nextEventButton.Size = new System.Drawing.Size(30, 25);
+            this.nextEventButton.TabIndex = 3;
+            this.nextEventButton.Text = "\u2193";
+            this.nextEventButton.UseVisualStyleBackColor = true;
+            this.nextEventButton.Click += new System.EventHandler(this.NextEventButton_Click);
+
             // lastUpdatedLabel
             this.lastUpdatedLabel.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.lastUpdatedLabel.AutoSize = true;
@@ -164,7 +195,7 @@ namespace Evently.Forms
             this.lastUpdatedLabel.Location = new System.Drawing.Point(970, 10);
             this.lastUpdatedLabel.Name = "lastUpdatedLabel";
             this.lastUpdatedLabel.Size = new System.Drawing.Size(107, 15);
-            this.lastUpdatedLabel.TabIndex = 2;
+            this.lastUpdatedLabel.TabIndex = 4;
             this.lastUpdatedLabel.Text = "Last Updated: --:--";
 
             // mainLayoutPanel
@@ -186,17 +217,19 @@ namespace Evently.Forms
             this.mainLayoutPanel.TabIndex = 1;
 
             // kpiCardsLayoutPanel
-            this.kpiCardsLayoutPanel.ColumnCount = 5;
-            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.kpiCardsLayoutPanel.ColumnCount = 6;
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.67F));
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.67F));
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.67F));
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.67F));
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.65F));
+            this.kpiCardsLayoutPanel.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.67F));
             this.kpiCardsLayoutPanel.Controls.Add(this.capacityCardPanel, 0, 0);
             this.kpiCardsLayoutPanel.Controls.Add(this.insideCardPanel, 1, 0);
-            this.kpiCardsLayoutPanel.Controls.Add(this.checkedInCardPanel, 2, 0);
-            this.kpiCardsLayoutPanel.Controls.Add(this.ratingCardPanel, 3, 0);
-            this.kpiCardsLayoutPanel.Controls.Add(this.registrationCardPanel, 4, 0);
+            this.kpiCardsLayoutPanel.Controls.Add(this.checkedOutCardPanel, 2, 0);
+            this.kpiCardsLayoutPanel.Controls.Add(this.checkedInCardPanel, 3, 0);
+            this.kpiCardsLayoutPanel.Controls.Add(this.ratingCardPanel, 4, 0);
+            this.kpiCardsLayoutPanel.Controls.Add(this.registrationCardPanel, 5, 0);
             this.kpiCardsLayoutPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.kpiCardsLayoutPanel.Location = new System.Drawing.Point(0, 0);
             this.kpiCardsLayoutPanel.Margin = new System.Windows.Forms.Padding(0, 0, 0, 8);
@@ -304,6 +337,51 @@ namespace Evently.Forms
             this.insideSubLabel.TabIndex = 2;
             this.insideSubLabel.Text = "Checked out: 0";
 
+            // checkedOutCardPanel
+            this.checkedOutCardPanel.BackColor = System.Drawing.Color.White;
+            this.checkedOutCardPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.checkedOutCardPanel.Controls.Add(this.checkedOutSubLabel);
+            this.checkedOutCardPanel.Controls.Add(this.checkedOutValueLabel);
+            this.checkedOutCardPanel.Controls.Add(this.checkedOutTitleLabel);
+            this.checkedOutCardPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.checkedOutCardPanel.Location = new System.Drawing.Point(292, 2);
+            this.checkedOutCardPanel.Margin = new System.Windows.Forms.Padding(2);
+            this.checkedOutCardPanel.Name = "checkedOutCardPanel";
+            this.checkedOutCardPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
+            this.checkedOutCardPanel.Size = new System.Drawing.Size(286, 78);
+            this.checkedOutCardPanel.TabIndex = 2;
+
+            // checkedOutTitleLabel
+            this.checkedOutTitleLabel.AutoSize = true;
+            this.checkedOutTitleLabel.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.checkedOutTitleLabel.ForeColor = System.Drawing.Color.FromArgb(100, 100, 100);
+            this.checkedOutTitleLabel.Location = new System.Drawing.Point(8, 6);
+            this.checkedOutTitleLabel.Name = "checkedOutTitleLabel";
+            this.checkedOutTitleLabel.Size = new System.Drawing.Size(109, 13);
+            this.checkedOutTitleLabel.TabIndex = 0;
+            this.checkedOutTitleLabel.Text = "CHECKED OUT";
+
+            // checkedOutValueLabel
+            this.checkedOutValueLabel.AutoSize = true;
+            this.checkedOutValueLabel.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
+            this.checkedOutValueLabel.ForeColor = System.Drawing.Color.FromArgb(192, 96, 32);
+            this.checkedOutValueLabel.Location = new System.Drawing.Point(7, 21);
+            this.checkedOutValueLabel.Name = "checkedOutValueLabel";
+            this.checkedOutValueLabel.Size = new System.Drawing.Size(26, 30);
+            this.checkedOutValueLabel.TabIndex = 1;
+            this.checkedOutValueLabel.Text = "0";
+
+            // checkedOutSubLabel
+            this.checkedOutSubLabel.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.checkedOutSubLabel.AutoSize = true;
+            this.checkedOutSubLabel.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.checkedOutSubLabel.ForeColor = System.Drawing.Color.FromArgb(80, 80, 80);
+            this.checkedOutSubLabel.Location = new System.Drawing.Point(8, 52);
+            this.checkedOutSubLabel.Name = "checkedOutSubLabel";
+            this.checkedOutSubLabel.Size = new System.Drawing.Size(115, 15);
+            this.checkedOutSubLabel.TabIndex = 2;
+            this.checkedOutSubLabel.Text = "0% of checked in";
+
             // checkedInCardPanel
             this.checkedInCardPanel.BackColor = System.Drawing.Color.White;
             this.checkedInCardPanel.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -316,7 +394,7 @@ namespace Evently.Forms
             this.checkedInCardPanel.Name = "checkedInCardPanel";
             this.checkedInCardPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.checkedInCardPanel.Size = new System.Drawing.Size(286, 78);
-            this.checkedInCardPanel.TabIndex = 2;
+            this.checkedInCardPanel.TabIndex = 3;
 
             // checkedInTitleLabel
             this.checkedInTitleLabel.AutoSize = true;
@@ -361,7 +439,7 @@ namespace Evently.Forms
             this.ratingCardPanel.Name = "ratingCardPanel";
             this.ratingCardPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.ratingCardPanel.Size = new System.Drawing.Size(286, 78);
-            this.ratingCardPanel.TabIndex = 3;
+            this.ratingCardPanel.TabIndex = 4;
 
             // ratingTitleLabel
             this.ratingTitleLabel.AutoSize = true;
@@ -406,7 +484,7 @@ namespace Evently.Forms
             this.registrationCardPanel.Name = "registrationCardPanel";
             this.registrationCardPanel.Padding = new System.Windows.Forms.Padding(8, 6, 8, 6);
             this.registrationCardPanel.Size = new System.Drawing.Size(228, 78);
-            this.registrationCardPanel.TabIndex = 4;
+            this.registrationCardPanel.TabIndex = 5;
 
             // registrationTitleLabel
             this.registrationTitleLabel.AutoSize = true;
@@ -779,6 +857,8 @@ namespace Evently.Forms
             this.capacityCardPanel.PerformLayout();
             this.insideCardPanel.ResumeLayout(false);
             this.insideCardPanel.PerformLayout();
+            this.checkedOutCardPanel.ResumeLayout(false);
+            this.checkedOutCardPanel.PerformLayout();
             this.checkedInCardPanel.ResumeLayout(false);
             this.checkedInCardPanel.PerformLayout();
             this.ratingCardPanel.ResumeLayout(false);
@@ -802,6 +882,8 @@ namespace Evently.Forms
         private System.Windows.Forms.Panel topPanel;
         private System.Windows.Forms.Label eventLabel;
         private System.Windows.Forms.ComboBox eventComboBox;
+        private System.Windows.Forms.Button previousEventButton;
+        private System.Windows.Forms.Button nextEventButton;
         private System.Windows.Forms.Label lastUpdatedLabel;
 
         private System.Windows.Forms.TableLayoutPanel mainLayoutPanel;
@@ -817,6 +899,11 @@ namespace Evently.Forms
         private System.Windows.Forms.Label insideTitleLabel;
         private System.Windows.Forms.Label insideValueLabel;
         private System.Windows.Forms.Label insideSubLabel;
+
+        private System.Windows.Forms.Panel checkedOutCardPanel;
+        private System.Windows.Forms.Label checkedOutTitleLabel;
+        private System.Windows.Forms.Label checkedOutValueLabel;
+        private System.Windows.Forms.Label checkedOutSubLabel;
 
         private System.Windows.Forms.Panel checkedInCardPanel;
         private System.Windows.Forms.Label checkedInTitleLabel;

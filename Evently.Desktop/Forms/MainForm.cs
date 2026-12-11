@@ -11,6 +11,7 @@ namespace Evently.Forms
         public MainForm()
         {
             InitializeComponent();
+            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
             currentUserLabel.Text = $"Signed in as:\n{Session.CurrentUsername} ({Session.CurrentRole})";
             FormClosing += MainForm_FormClosing;
             ShowForm(new DashboardForm(), "Live Dashboard", "Live headcount, entry progress, and attendee satisfaction metrics.");
@@ -83,7 +84,7 @@ namespace Evently.Forms
             if (e.CloseReason == CloseReason.UserClosing && !loggingOut)
             {
                 e.Cancel = true; // Prevents the window from closing
-                // Optional: Show a warning message
+                // Show a warning message
                 MessageBox.Show("Close this window with Log out in the sidebar.", "Use Log out", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

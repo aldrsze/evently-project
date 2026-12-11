@@ -38,6 +38,22 @@ namespace Evently.Forms
             }
         }
 
+        private void PreviousEventButton_Click(object sender, EventArgs e)
+        {
+            if (eventComboBox.SelectedIndex > 0)
+            {
+                eventComboBox.SelectedIndex--;
+            }
+        }
+
+        private void NextEventButton_Click(object sender, EventArgs e)
+        {
+            if (eventComboBox.SelectedIndex < eventComboBox.Items.Count - 1)
+            {
+                eventComboBox.SelectedIndex++;
+            }
+        }
+
         private void DashboardTimer_Tick(object sender, EventArgs e)
         {
             if (eventComboBox.SelectedValue != null && int.TryParse(eventComboBox.SelectedValue.ToString(), out int eventId))
@@ -85,17 +101,22 @@ namespace Evently.Forms
             insideValueLabel.Text = inside.ToString();
             insideSubLabel.Text = $"Checked out: {checkedOut}";
 
-            // Card 3: Checked In Turnout
+            // Card 3: Checked Out
+            double checkoutPercent = totalCheckedIn > 0 ? (double)checkedOut / totalCheckedIn : 0.0;
+            checkedOutValueLabel.Text = checkedOut.ToString();
+            checkedOutSubLabel.Text = $"{checkoutPercent:P0} of checked in";
+
+            // Card 4: Checked In Turnout
             double turnoutPercent = registered > 0 ? (double)totalCheckedIn / registered : 0.0;
             checkedInValueLabel.Text = totalCheckedIn.ToString();
             checkedInSubLabel.Text = $"{turnoutPercent:P0} turnout ({notArrived} not arrived)";
 
-            // Card 4: Average Rating
+            // Card 5: Average Rating
             double responsePercent = totalCheckedIn > 0 ? (double)reviewCount / totalCheckedIn : 0.0;
             ratingValueLabel.Text = reviewCount > 0 ? $"{avgRating:F1} / 5.0" : "- / 5.0";
             ratingSubLabel.Text = $"{reviewCount} reviews ({responsePercent:P0} response)";
 
-            // Card 5: Registration Status
+            // Card 6: Registration Status
             bool isRegOpen = EventService.IsRegistrationOpen(eventId);
             if (isRegOpen)
             {
