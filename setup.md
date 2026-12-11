@@ -36,7 +36,7 @@ Run these in **Command Prompt** (not PowerShell, it can't do `<`):
 ```cmd
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS evently_db"
 mysql -u root -p evently_db < db\schema.sql
-mysql -u root -p evently_db < db\sample_data.sql
+mysql -u root -p evently_db < db\demo_data.sql
 ```
 
 Enter your MySQL password when asked. There are no default accounts in the schema.
@@ -103,7 +103,7 @@ To let guests open review links or register from outside your local network:
 | `Evently.Core` | Shared library (database access, logic) |
 | `Evently.Desktop` | Windows Forms desktop app |
 | `Evently.Web` | ASP.NET Core website |
-| `db` | `schema.sql` (tables) and `sample_data.sql` (fake demo rows) |
+| `db` | `schema.sql` (tables) and `demo_data.sql` (fake demo rows) |
 
 ## Troubleshooting
 
